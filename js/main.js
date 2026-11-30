@@ -89,7 +89,7 @@
   // Contadores: las cifras suben desde cero cuando aparecen.
   const counters = document.querySelectorAll('[data-count]');
   if (counters.length && 'IntersectionObserver' in window && !reduce) {
-    const fmt = (v, dec) => v.toLocaleString('es-ES', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+    const fmt = (v, dec) => v.toLocaleString('es-ES', { minimumFractionDigits: dec, maximumFractionDigits: dec, useGrouping: 'always' });
     const cio = new IntersectionObserver((entries) => {
       entries.forEach((e) => {
         if (!e.isIntersecting) return;
@@ -125,7 +125,7 @@
       window.addEventListener('pointermove', (e) => {
         mx = e.clientX; my = e.clientY; cur.classList.remove('is-out');
         const t = e.target;
-        const view = t.closest && t.closest('.work-card');
+        const view = t.closest && t.closest('.work-card:not(.work-card--soon)');
         const hov = t.closest && t.closest('a, button, summary, label, input, textarea, .copy');
         cur.classList.toggle('is-view', !!view);
         cur.classList.toggle('is-hover', !view && !!hov);
